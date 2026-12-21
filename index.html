@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocalipto</title>
+<meta name="claude:search" content="Official website for Pocalipto, a survival game where Guido scavenges an abandoned neighborhood by day and hides from infected hordes at night. It has a dark, rust-and-cream look with real in-game screenshots, the announcement trailer, a gameplay overview video, a feature list and platform info. Similar to a Steam store page or an indie game landing page.">
+<style>
+@font-face{font-family:Bungee;src:url(Bungee-Regular.ttf)}
+@font-face{font-family:Chakra;src:url(ChakraPetch-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Chakra;src:url(ChakraPetch-Bold.ttf);font-weight:700}
+@font-face{font-family:Russo;src:url(RussoOne-Regular.ttf)}
+:root{color-scheme:dark;--bg:#151110;--bg2:#211a17;--ink:#f2e6d0;--dim:#b9ab95;--rust:#d6783a;--rad:#9be35a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Chakra,"Segoe UI",system-ui,sans-serif;font-weight:600;overflow-x:clip}
+h1,h2,h3{font-family:Russo,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.4vw,52px)}
+img,video{max-width:100%;display:block}
+a{color:var(--rust)}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:6px;font:700 17px Chakra,sans-serif;text-decoration:none;border:2px solid var(--rust);color:var(--ink);background:transparent;cursor:pointer}
+.btn.fill{background:var(--rust);color:#1a0f08}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--rad);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:9;background:rgba(21,17,16,.92);backdrop-filter:blur(6px);border-bottom:1px solid #3a2c24}
+nav .in{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.logo{font:400 26px Bungee,Impact,sans-serif;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{color:var(--dim);text-decoration:none;font-weight:700}
+nav ul a:hover{color:var(--ink)}
+nav .btn{min-height:40px;padding:0 16px;font-size:15px}
+@media(max-width:820px){nav ul{display:none}nav .btn{margin-left:auto}}
+</style>
+<nav><div class="in">
+  <a class="logo" href="#top">POCALIPTO</a>
+  <ul>
+    <li><a href="#trailer">Trailer</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#gameplay">Gameplay</a></li>
+    <li><a href="#screens">Screenshots</a></li>
+    <li><a href="#platforms">Platforms</a></li>
+  </ul>
+  <a class="btn fill" href="#platforms">Coming to Steam</a>
+</div></nav>
+
+<style>
+.hero{position:relative;min-height:min(92vh,860px);display:grid;align-items:end;padding:0 max(5vw,16px) clamp(40px,7vw,96px);overflow:hidden;isolation:isolate}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 8%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(21,17,16,.94) 0%,rgba(21,17,16,.7) 38%,rgba(21,17,16,0) 70%),linear-gradient(0deg,var(--bg) 0%,rgba(21,17,16,0) 35%)}
+.hero .in{width:100%}
+.hero h1{font:400 clamp(52px,9.5vw,132px)/.95 Bungee,Impact,sans-serif;text-shadow:0 6px 0 #0c0806,0 0 40px rgba(0,0,0,.6)}
+.tag{font:700 clamp(20px,2.4vw,28px) Chakra,sans-serif;color:var(--rust);margin:14px 0 18px}
+.hero p.lead{max-width:34em;font-size:clamp(17px,1.6vw,20px);color:var(--ink);margin:0 0 28px}
+.hero .row{display:flex;flex-wrap:wrap;gap:14px}
+@media(max-width:700px){.hero::after{background:linear-gradient(0deg,var(--bg) 8%,rgba(21,17,16,.75) 55%,rgba(21,17,16,.25) 100%)}}
+</style>
+<header class="hero" id="top">
+  <img src="s_guido.jpg" alt="Guido, a heavyset survivor with a backpack, standing alone on a street at night">
+  <div class="in">
+    <h1>POCALIPTO</h1>
+    <div class="tag">Survive one more night.</div>
+    <p class="lead">The world ended and Guido stayed. Scavenge an abandoned neighborhood by day, fortify your shelter, and stay alive when the infected come back at night.</p>
+    <div class="row">
+      <a class="btn fill" href="#trailer">Watch the trailer</a>
+      <a class="btn" href="#gameplay">Gameplay overview</a>
+    </div>
+  </div>
+</header>
+
+<style>
+.vid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.vid video{width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.vid p{color:var(--dim);margin:16px 0 22px}
+.yt{font-size:15px;color:var(--dim);margin-top:14px}
+@media(max-width:860px){.vid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="trailer">
+  <div class="in vid">
+    <video controls preload="metadata" poster="poster_trailer.jpg" playsinline>
+      <source src="trailer.mp4" type="video/mp4">
+    </video>
+    <div>
+      <h2>Announcement trailer</h2>
+      <p>Sixty seconds in Guido's neighborhood: foggy streets, a phone for a flashlight, a car that still starts and the things that come out after dark. Everything you see is captured in-game.</p>
+      <a class="btn" href="#gameplay">See it played</a>
+      <div class="yt" data-yt="trailer"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#features{background:var(--bg2)}
+.feat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:clamp(40px,6vw,80px)}
+.feat:nth-child(odd) img{order:2}
+.feat img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.feat h3{font-size:clamp(26px,3vw,36px);margin-bottom:12px}
+.feat p{color:var(--dim);margin:0;max-width:30em}
+.feat b{color:var(--ink)}
+.intro{max-width:44em;color:var(--dim);margin-top:16px}
+@media(max-width:760px){.feat{grid-template-columns:1fr}.feat:nth-child(odd) img{order:0}}
+</style>
+<section class="band" id="features">
+  <div class="in">
+    <h2>Days to scavenge, nights to survive</h2>
+    <p class="intro">Play from above or switch to first person at any moment. Every day you go out for food, water and parts; every night the neighborhood belongs to them.</p>
+    <div id="feats"></div>
+  </div>
+</section>
+
+<style>
+.vid.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
+.vid.rev video{order:2}
+@media(max-width:860px){.vid.rev{grid-template-columns:1fr}.vid.rev video{order:0}}
+</style>
+<section class="band" id="gameplay">
+  <div class="in vid rev">
+    <video controls preload="metadata" poster="poster_gameplay.jpg" playsinline>
+      <source src="gameplay.mp4" type="video/mp4">
+    </video>
+    <div>
+      <h2>Gameplay overview</h2>
+      <p>A minute and a half of the game as you play it, HUD included: exploring by day, riding and driving, the weather turning, and a horde closing in after dark.</p>
+      <a class="btn" href="#screens">More screenshots</a>
+      <div class="yt" data-yt="gameplay"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#screens{background:var(--bg2)}
+.shead{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--rust);background:transparent;color:var(--ink);font:700 22px Chakra,sans-serif;cursor:pointer}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:28px;padding-bottom:12px;scrollbar-color:var(--rust) transparent}
+.gal figure{flex:0 0 min(84%,760px);margin:0;scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.gal figcaption{color:var(--dim);font-size:15px;margin-top:8px}
+</style>
+<section class="band" id="screens">
+  <div class="in">
+    <div class="shead">
+      <h2>Screenshots</h2>
+      <div class="arrows"><button id="prev" aria-label="Previous screenshot">&larr;</button><button id="next" aria-label="Next screenshot">&rarr;</button></div>
+    </div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Screenshot gallery"></div>
+  </div>
+</section>
+
+<style>
+.plat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.plist{display:grid;gap:14px;margin-top:24px}
+.plist div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #3a2c24;font-size:19px}
+.plist span:last-child{color:var(--rust)}
+.plat img{border-radius:8px;width:100%;aspect-ratio:16/9;object-fit:cover}
+@media(max-width:760px){.plat{grid-template-columns:1fr}}
+</style>
+<section class="band" id="platforms">
+  <div class="in plat">
+    <div>
+      <h2>Coming soon to Steam</h2>
+      <p class="intro">Pocalipto is in active development. The Steam page is on its way; follow along and come back for the wishlist button.</p>
+      <div class="plist">
+        <div><span>Store</span><span>Steam &middot; coming soon</span></div>
+        <div><span>Platforms</span><span>macOS &middot; Windows</span></div>
+        <div><span>Modes</span><span>Solo &middot; online with friends</span></div>
+        <div><span>Language</span><span>English</span></div>
+      </div>
+    </div>
+    <img src="s_tormenta.jpg" alt="Guido on a street under a storm sky, tall grass blowing in the wind">
+  </div>
+</section>
+
+<style>
+footer{padding:40px max(5vw,16px);border-top:1px solid #3a2c24;color:var(--dim);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+footer .logo{font-size:22px}
+</style>
+<footer>
+  <div class="in">
+    <a class="logo" href="#top">POCALIPTO</a>
+    <span>Made with Godot Engine. Fonts: Bungee, Russo One and Chakra Petch (SIL Open Font License).</span>
+    <span>&copy; 2026 Pocalipto</span>
+  </div>
+</footer>
+
+<script>
+{
+  // When the videos are on YouTube, paste their links here and a "Watch on YouTube" link appears under each player.
+  const YOUTUBE = {trailer: '', gameplay: ''};
+
+  const feats = [
+    ['s_barrio.jpg', 'A whole neighborhood to scavenge', 'Brick houses, gardens, fields and woods, all left behind. Search drawers and cupboards, carry what fits in your bag and <b>craft</b> what you need to last another day.', 'An abandoned brick house by a road on a sunny day'],
+    ['s_horda.jpg', 'Nights belong to the infected', 'When the sun goes down a horde comes for your shelter. <b>Build barricades</b>, keep your health, hunger and thirst up, and count the days you survive.', 'Guido, seen from above at dusk, with infected walking towards him'],
+    ['s_linterna.jpg', 'Your phone is your only light', 'The flashlight drains its battery, the signal comes and goes, and a ringtone at the wrong moment can give you away. Use it to <b>send your map</b> and location to friends.', 'First person view at night, a phone in hand lighting the road'],
+    ['s_coche.jpg', 'Drive what still starts', 'Fix up abandoned cars, ride bikes and e-bikes, and tune the <b>car radio</b> while the headlights cut through the dark.', 'A car driving down a dark street with its headlights on'],
+    ['s_niebla.jpg', 'Weather that changes everything', 'Fog that swallows the street, drizzle, storms with real lightning and a full <b>day and night cycle</b>. Rain gets you wet and cold, and fog hides you as well as them.', 'A field covered in thick fog at dawn, a tree at the edge'],
+    ['s_radiactivo.jpg', 'Hide, or run', 'The infected notice you little by little. <b>Crouch, hide in bushes and stay in the dark</b> to slip past them. Some of them glow, and you do not want them close.', 'Infected crowding a doorway inside a house, one of them glowing green']
+  ];
+  document.getElementById('feats').innerHTML = feats.map(f =>
+    `<div class="feat"><img src="${f[0]}" alt="${f[3]}"><div><h3>${f[1]}</h3><p>${f[2]}</p></div></div>`).join('');
+
+  const shots = [
+    ['s_guido.jpg', 'Guido at night, waiting under a streetlight'],
+    ['s_radiactivo.jpg', 'Infected inside a house'],
+    ['s_tormenta.jpg', 'A storm rolling in over the neighborhood'],
+    ['s_linterna.jpg', 'First person with the phone flashlight'],
+    ['s_bici.jpg', 'Riding a bike at dusk with the headlight on'],
+    ['s_horda.jpg', 'Spotted: the infected give chase'],
+    ['s_coche.jpg', 'Driving at night'],
+    ['s_niebla.jpg', 'Dawn fog over the fields'],
+    ['s_barrio.jpg', 'Daytime in the neighborhood']
+  ];
+  const gal = document.getElementById('gal');
+  gal.innerHTML = shots.map(s => `<figure><img src="${s[0]}" alt="${s[1]}"><figcaption>${s[1]}</figcaption></figure>`).join('');
+  const step = d => {
+    const w = gal.querySelector('figure').getBoundingClientRect().width + 16;
+    gal.scrollBy({left: d * w, behavior: 'smooth'});
+  };
+  document.getElementById('prev').addEventListener('click', () => step(-1));
+  document.getElementById('next').addEventListener('click', () => step(1));
+  gal.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+  });
+
+  document.querySelectorAll('[data-yt]').forEach(el => {
+    const url = YOUTUBE[el.dataset.yt];
+    if (url) {
+      const a = document.createElement('a');
+      a.href = url; a.textContent = 'Watch on YouTube';
+      el.appendChild(a);
+    }
+  });
+}
+</script>
+</body>
+</html>
