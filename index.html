@@ -4,239 +4,360 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pocalipto</title>
-<meta name="claude:search" content="Official website for Pocalipto, a survival game where Guido scavenges an abandoned neighborhood by day and hides from infected hordes at night. It has a dark, rust-and-cream look with real in-game screenshots, the announcement trailer, a gameplay overview video, a feature list and platform info. Similar to a Steam store page or an indie game landing page.">
+<meta name="description" content="Official website for Pocalipto, a dark-comedy zombie survival game set in a collapsed Soviet-style state. Shows the logo, how a run works from the bus stop to the nuclear plant, a filterable garage of 36 vehicles with speed, energy and trunk size, places to explore, difficulty decrees, propaganda posters, videos and platform info. Red, cream and black poster look with in-game screenshots, similar to a Steam store page or game landing page.">
 <style>
-@font-face{font-family:Bungee;src:url(Bungee-Regular.ttf)}
-@font-face{font-family:Chakra;src:url(ChakraPetch-SemiBold.ttf);font-weight:600}
-@font-face{font-family:Chakra;src:url(ChakraPetch-Bold.ttf);font-weight:700}
-@font-face{font-family:Russo;src:url(RussoOne-Regular.ttf)}
-:root{color-scheme:dark;--bg:#151110;--bg2:#211a17;--ink:#f2e6d0;--dim:#b9ab95;--rust:#d6783a;--rad:#9be35a}
+@font-face{font-family:Russo;src:url(fonts/RussoOne-Regular.ttf);font-display:swap}
+@font-face{font-family:Chakra;src:url(fonts/ChakraPetch-SemiBold.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:Chakra;src:url(fonts/ChakraPetch-Bold.ttf);font-weight:700;font-display:swap}
+:root{color-scheme:dark;--night:#14100f;--coal:#211917;--cream:#eadfc2;--dim:#bcae95;--red:#a8261c;--deep:#7c1a13;--gold:#e0a63a;--ink:#1c1412}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Chakra,"Segoe UI",system-ui,sans-serif;font-weight:600;overflow-x:clip}
-h1,h2,h3{font-family:Russo,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--night);color:var(--cream);font:600 17px/1.55 Chakra,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Russo,Impact,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
 h2{font-size:clamp(32px,4.4vw,52px)}
+h3{font-size:clamp(21px,2vw,26px)}
+p{margin:0}
 img,video{max-width:100%;display:block}
-a{color:var(--rust)}
-.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.band{padding:clamp(56px,7vw,104px) max(5vw,16px)}
 .in{max-width:1240px;margin-inline:auto}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:6px;font:700 17px Chakra,sans-serif;text-decoration:none;border:2px solid var(--rust);color:var(--ink);background:transparent;cursor:pointer}
-.btn.fill{background:var(--rust);color:#1a0f08}
-.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--rad);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.lead{max-width:42em;margin-top:16px;font-size:18px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:6px;border:2px solid var(--red);background:rgba(20,16,15,.72);color:var(--cream);font:400 17px Russo,Impact,sans-serif;text-decoration:none;cursor:pointer}
+.btn.fill{background:var(--red)}
+.btn:hover{border-color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+nav{position:sticky;top:0;z-index:9;background:rgba(20,16,15,.95);border-bottom:3px solid var(--red)}
+nav .in{display:flex;align-items:center;gap:24px;padding:8px max(5vw,16px);max-width:none}
+nav img{height:44px;width:auto}
+nav ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{display:block;padding:10px 0;color:var(--cream);text-decoration:none;font-weight:700}
+nav ul a:hover{color:var(--gold)}
+nav .btn{min-height:44px;padding:0 16px;font-size:15px;white-space:nowrap}
+@media(max-width:900px){nav ul{display:none}nav .btn{margin-left:auto}}
+
+.hero{position:relative;isolation:isolate;min-height:min(88vh,820px);display:grid;align-items:center;padding:40px max(5vw,16px)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 50%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,9,14,.88),rgba(12,9,14,.5) 45%,rgba(12,9,14,0) 68%),linear-gradient(0deg,var(--night),rgba(20,16,15,0) 26%)}
+.hero h1 img{width:min(640px,100%);height:auto;margin-left:-22px}
+.hero p{max-width:33em;font-size:clamp(17px,1.6vw,20px);margin:20px 0 28px}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+@media(max-width:760px){.hero{align-items:end;min-height:88vh}.hero::after{background:linear-gradient(0deg,var(--night) 12%,rgba(20,16,15,.78) 55%,rgba(20,16,15,.1))}}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px;margin-top:40px}
+.steps img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:16px}
+.steps p,.places p{color:var(--dim);margin-top:8px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+
+#vehicles{background:var(--red);color:#fff6e2}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 28px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:6px;border:2px solid #fff6e2;background:transparent;color:#fff6e2;font:400 16px Russo,Impact,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#f3e8cc;color:var(--deep);border-color:#f3e8cc}
+.cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:36px 28px}
+.cars article{display:flex;flex-direction:column}
+.cars article[hidden]{display:none}
+.cars figure{margin:0 0 14px;height:190px;display:grid;place-items:center;background:radial-gradient(ellipse 46% 9% at 50% 92%,rgba(40,4,2,.55),transparent)}
+.cars img{max-height:182px;width:auto;object-fit:contain}
+.cars p{margin:6px 0 12px;flex:1}
+.cars dl{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:10px;margin:0;border-top:2px solid rgba(255,246,226,.45);padding-top:10px}
+.cars dt{font-size:14px}
+.cars dd{margin:0;font:400 17px/1.25 Russo,Impact,sans-serif}
+@media(max-width:600px){.cars{grid-template-columns:1fr 1fr;gap:32px 18px}.cars figure{height:116px;margin-bottom:10px}.cars img{max-height:110px}.cars h3{font-size:18px}.cars p{font-size:15px;line-height:1.45}.cars dl{grid-template-columns:1fr;gap:4px}.cars dl div{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.cars dd{font-size:15px}.tabs button{padding:0 14px;font-size:15px}}
+
+.split{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center}
+.split.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+.split.rev>:first-child{order:2}
+.split img,.split video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.split video{background:#000}
+.split p{margin-top:16px}
+.split .soft{color:var(--dim)}
+@media(max-width:860px){.split,.split.rev{grid-template-columns:1fr}.split.rev>:first-child{order:0}}
+.rules{list-style:none;margin:20px 0 0;padding:0}
+.rules li{padding:12px 0;border-top:1px solid rgba(28,20,18,.35)}
+.rules b{font:400 18px Russo,Impact,sans-serif;display:block}
+.cream{background:#e6d9b8;color:var(--ink)}
+
+.places{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 24px;margin-top:40px}
+.places figure{margin:0;grid-column:span 2}
+.places figure:nth-child(-n+2){grid-column:span 3}
+.places img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin-bottom:14px}
+@media(max-width:860px){.places figure,.places figure:nth-child(-n+2){grid-column:span 6}}
+
+.threat{background:var(--coal)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px}
+.cols p{color:var(--dim);margin-top:8px}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+
+.shead{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:6px;border:2px solid currentColor;background:transparent;color:inherit;font:700 22px Chakra,sans-serif;cursor:pointer}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:32px;padding-bottom:14px;scrollbar-color:var(--red) transparent}
+.rail figure{flex:0 0 min(70%,250px);margin:0;scroll-snap-align:start}
+.rail img{width:100%;height:auto;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.rail b{display:block;font:400 18px/1.2 Russo,Impact,sans-serif;margin:14px 0 4px}
+
+.plist{margin-top:24px}
+.plist div{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid #4a3730;font-size:18px}
+.plist span:last-child{color:var(--gold);text-align:right}
+footer{padding:36px max(5vw,16px);background:var(--deep);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-between;align-items:center}
+footer img{height:56px;width:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<style>
-nav{position:sticky;top:0;z-index:9;background:rgba(21,17,16,.92);backdrop-filter:blur(6px);border-bottom:1px solid #3a2c24}
-nav .in{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
-.logo{font:400 26px Bungee,Impact,sans-serif;color:var(--ink);text-decoration:none;letter-spacing:.02em}
-nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
-nav ul a{color:var(--dim);text-decoration:none;font-weight:700}
-nav ul a:hover{color:var(--ink)}
-nav .btn{min-height:40px;padding:0 16px;font-size:15px}
-@media(max-width:820px){nav ul{display:none}nav .btn{margin-left:auto}}
-</style>
 <nav><div class="in">
-  <a class="logo" href="#top">POCALIPTO</a>
+  <a href="#top"><img src="media/logo.webp" alt="Pocalipto, back to top" width="1400" height="520"></a>
   <ul>
-    <li><a href="#trailer">Trailer</a></li>
-    <li><a href="#features">Features</a></li>
-    <li><a href="#gameplay">Gameplay</a></li>
-    <li><a href="#screens">Screenshots</a></li>
-    <li><a href="#platforms">Platforms</a></li>
+    <li><a href="#plan">The plan</a></li>
+    <li><a href="#vehicles">Vehicles</a></li>
+    <li><a href="#world">The world</a></li>
+    <li><a href="#decrees">Decrees</a></li>
+    <li><a href="#videos">Videos</a></li>
   </ul>
   <a class="btn fill" href="#platforms">Coming to Steam</a>
 </div></nav>
 
-<style>
-.hero{position:relative;min-height:min(92vh,860px);display:grid;align-items:end;padding:0 max(5vw,16px) clamp(40px,7vw,96px);overflow:hidden;isolation:isolate}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 8%;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(21,17,16,.94) 0%,rgba(21,17,16,.7) 38%,rgba(21,17,16,0) 70%),linear-gradient(0deg,var(--bg) 0%,rgba(21,17,16,0) 35%)}
-.hero .in{width:100%}
-.hero h1{font:400 clamp(52px,9.5vw,132px)/.95 Bungee,Impact,sans-serif;text-shadow:0 6px 0 #0c0806,0 0 40px rgba(0,0,0,.6)}
-.tag{font:700 clamp(20px,2.4vw,28px) Chakra,sans-serif;color:var(--rust);margin:14px 0 18px}
-.hero p.lead{max-width:34em;font-size:clamp(17px,1.6vw,20px);color:var(--ink);margin:0 0 28px}
-.hero .row{display:flex;flex-wrap:wrap;gap:14px}
-@media(max-width:700px){.hero::after{background:linear-gradient(0deg,var(--bg) 8%,rgba(21,17,16,.75) 55%,rgba(21,17,16,.25) 100%)}}
-</style>
 <header class="hero" id="top">
-  <img src="s_guido.jpg" alt="Guido, a heavyset survivor with a backpack, standing alone on a street at night">
-  <div class="in">
-    <h1>POCALIPTO</h1>
-    <div class="tag">Survive one more night.</div>
-    <p class="lead">The world ended and Guido stayed. Scavenge an abandoned neighborhood by day, fortify your shelter, and stay alive when the infected come back at night.</p>
+  <img src="media/hero.jpg" alt="The street from the main menu at night: a full moon, a green glow, a poster column and a billboard reading Welcome to the future, closed for repair">
+  <div>
+    <h1><img src="media/logo.webp" alt="Pocalipto: El verdadero comunismo" width="1400" height="520"></h1>
+    <p>Everything belongs to everyone. That is why there is nothing left. Scavenge a ruined workers' paradise, drive anything that still has wheels, and put the lid back on the reactor.</p>
     <div class="row">
-      <a class="btn fill" href="#trailer">Watch the trailer</a>
-      <a class="btn" href="#gameplay">Gameplay overview</a>
+      <a class="btn fill" href="#vehicles">See the vehicles</a>
+      <a class="btn" href="#videos">Watch the videos</a>
     </div>
   </div>
 </header>
 
-<style>
-.vid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.vid video{width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
-.vid p{color:var(--dim);margin:16px 0 22px}
-.yt{font-size:15px;color:var(--dim);margin-top:14px}
-@media(max-width:860px){.vid{grid-template-columns:1fr}}
-</style>
-<section class="band" id="trailer">
-  <div class="in vid">
-    <video controls preload="metadata" poster="poster_trailer.jpg" playsinline>
-      <source src="trailer.mp4" type="video/mp4">
-    </video>
-    <div>
-      <h2>Announcement trailer</h2>
-      <p>Sixty seconds in Guido's neighborhood: foggy streets, a phone for a flashlight, a car that still starts and the things that come out after dark. Everything you see is captured in-game.</p>
-      <a class="btn" href="#gameplay">See it played</a>
-      <div class="yt" data-yt="trailer"></div>
-    </div>
-  </div>
-</section>
-
-<style>
-#features{background:var(--bg2)}
-.feat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:clamp(40px,6vw,80px)}
-.feat:nth-child(odd) img{order:2}
-.feat img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
-.feat h3{font-size:clamp(26px,3vw,36px);margin-bottom:12px}
-.feat p{color:var(--dim);margin:0;max-width:30em}
-.feat b{color:var(--ink)}
-.intro{max-width:44em;color:var(--dim);margin-top:16px}
-@media(max-width:760px){.feat{grid-template-columns:1fr}.feat:nth-child(odd) img{order:0}}
-</style>
-<section class="band" id="features">
+<section class="band" id="plan">
   <div class="in">
-    <h2>Days to scavenge, nights to survive</h2>
-    <p class="intro">Play from above or switch to first person at any moment. Every day you go out for food, water and parts; every night the neighborhood belongs to them.</p>
-    <div id="feats"></div>
+    <h2>You have been assigned to the Plant</h2>
+    <p class="lead">The previous 340 volunteers are no longer reachable. Your quota card tells you what comes next, one small step at a time.</p>
+    <div class="steps" id="steps"></div>
   </div>
 </section>
 
-<style>
-.vid.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
-.vid.rev video{order:2}
-@media(max-width:860px){.vid.rev{grid-template-columns:1fr}.vid.rev video{order:0}}
-</style>
-<section class="band" id="gameplay">
-  <div class="in vid rev">
-    <video controls preload="metadata" poster="poster_gameplay.jpg" playsinline>
-      <source src="gameplay.mp4" type="video/mp4">
-    </video>
-    <div>
-      <h2>Gameplay overview</h2>
-      <p>A minute and a half of the game as you play it, HUD included: exploring by day, riding and driving, the weather turning, and a horde closing in after dark.</p>
-      <a class="btn" href="#screens">More screenshots</a>
-      <div class="yt" data-yt="gameplay"></div>
-    </div>
-  </div>
-</section>
-
-<style>
-#screens{background:var(--bg2)}
-.shead{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.arrows{display:flex;gap:10px}
-.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--rust);background:transparent;color:var(--ink);font:700 22px Chakra,sans-serif;cursor:pointer}
-.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:28px;padding-bottom:12px;scrollbar-color:var(--rust) transparent}
-.gal figure{flex:0 0 min(84%,760px);margin:0;scroll-snap-align:start}
-.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
-.gal figcaption{color:var(--dim);font-size:15px;margin-top:8px}
-</style>
-<section class="band" id="screens">
+<section class="band" id="vehicles">
   <div class="in">
-    <div class="shead">
-      <h2>Screenshots</h2>
-      <div class="arrows"><button id="prev" aria-label="Previous screenshot">&larr;</button><button id="next" aria-label="Next screenshot">&rarr;</button></div>
-    </div>
-    <div class="gal" id="gal" tabindex="0" aria-label="Screenshot gallery"></div>
+    <h2>If it has wheels, it is public transport</h2>
+    <p class="lead">There are 36 machines to find, from the people's car to a motorised toilet. Each one has its own weight, grip, noise, trunk and bad habits.</p>
+    <div class="tabs" id="tabs" role="group" aria-label="Filter vehicles"></div>
+    <div class="cars" id="cars"></div>
   </div>
 </section>
 
-<style>
-.plat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.plist{display:grid;gap:14px;margin-top:24px}
-.plist div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #3a2c24;font-size:19px}
-.plist span:last-child{color:var(--rust)}
-.plat img{border-radius:8px;width:100%;aspect-ratio:16/9;object-fit:cover}
-@media(max-width:760px){.plat{grid-template-columns:1fr}}
-</style>
-<section class="band" id="platforms">
-  <div class="in plat">
+<section class="band cream">
+  <div class="in split">
+    <img src="media/hood.jpg" alt="The hood screen: an engine on a workshop stand with a wheel beside it, and cards for wheel, engine part, radiator, battery and bodywork">
+    <div>
+      <h2>Most of them need a hand first</h2>
+      <ul class="rules">
+        <li><b>Open the hood</b>About six in ten abandoned vehicles can be made to run. Move batteries, engine parts, radiators and wheels from one to another.</li>
+        <li><b>Feed it</b>Pump fuel from gas stations and barrels until they run dry, or plug electric ones in where there is still power.</li>
+        <li><b>Keep the noise down</b>Engines, horns and sirens attract the infected. Electric motors barely make a sound.</li>
+        <li><b>Shake them off</b>They hang on to the hood and doors and smash the windows. Brake hard or zigzag to lose them.</li>
+        <li><b>Mind the smoke</b>Crash enough and glass breaks, parts fall off, then comes fire, then the explosion.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in split rev">
+    <img src="media/yard.jpg" alt="The vehicle yard: a bus, an armoured truck, a bed on wheels, a shopping trolley and motorbikes parked on asphalt">
+    <div>
+      <h2>Try them all in the Vehicle yard</h2>
+      <p class="soft">Pick it from the main menu and every vehicle is waiting, healthy and full, with no infected, hunger or damage. There is a row of broken ones to practise repairs, pumps and chargers that never run out, and a lake for the boats.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band threat" id="world">
+  <div class="in">
+    <h2>A big country with nobody in charge</h2>
+    <p class="lead">Every new game lays the map out differently. The smoke on the horizon always shows where the Plant is.</p>
+    <div class="places" id="places"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <div class="split">
+      <img src="media/horde.jpg" alt="The player facing a group of infected in a village square at dusk, one of them glowing green">
+      <div>
+        <h2>The infected would like some change</h2>
+        <p class="soft">Money belongs to everyone, so they ask you for a coin. Throw one and they fight over it. Most are slow and a few are not, but none of them can outrun you while you still have breath.</p>
+        <p class="soft">At night their eyes glow orange. Green means radioactive.</p>
+      </div>
+    </div>
+    <div class="cols">
+      <div><h3>Tools of production</h3><p>Sickle, hammer, axe, sapper spade, pipe wrench, heating pipe and balalaika. Six Soviet-style firearms, a starting pistol and the fire bottle. Ammunition is scarce.</p></div>
+      <div><h3>The taxman</h3><p>He wears a bowler hat, takes his share of whatever you carry and runs. Catch him and the briefcase gives everything back.</p></div>
+      <div><h3>A dog, with paperwork</h3><p>Feed the stray, sign the Certificate of Comradeship and name it. It follows you, rides in the car, warns you and fights for you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band cream" id="decrees">
+  <div class="in">
+    <div class="shead"><h2>Seven decrees, no exceptions</h2>
+      <div class="arrows"><button data-rail="decs" data-d="-1" aria-label="Previous decrees">&larr;</button><button data-rail="decs" data-d="1" aria-label="Next decrees">&rarr;</button></div></div>
+    <p class="lead">You sign one before every game. Finish the plan under it and the next one is declassified.</p>
+    <div class="rail" id="decs" tabindex="0" role="region" aria-label="Decrees"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in split rev">
+    <img src="media/editor.jpg" alt="The character editor showing Guzman Barbato, The Well-Fed Home Chef, with body options and a list of pros and cons">
+    <div>
+      <h2>Choose your citizen</h2>
+      <p class="soft">Six bodies, plus faces, hair, clothes, winter wear and some truly terrible tattoos. Every choice comes with an advantage and a drawback: the big guy takes less damage and carries more, but running is a rumour.</p>
+      <p class="soft">Or press Random and live with it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band threat">
+  <div class="in">
+    <div class="shead"><h2>A word from the Committee</h2>
+      <div class="arrows"><button data-rail="posters" data-d="-1" aria-label="Previous posters">&larr;</button><button data-rail="posters" data-d="1" aria-label="Next posters">&rarr;</button></div></div>
+    <p class="lead">These hang on walls, bus stops and roadsides all over the game. Radio Unanimity reads out the rest.</p>
+    <div class="rail" id="posters" tabindex="0" role="region" aria-label="Propaganda posters"></div>
+  </div>
+</section>
+
+<section class="band" id="videos">
+  <div class="in">
+    <h2>See it move</h2>
+    <p class="lead">Both videos were recorded on an earlier build, before the new vehicles, characters and Plant.</p>
+    <div class="steps" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+      <div><video controls preload="metadata" poster="media/poster_trailer.jpg" playsinline style="width:100%;aspect-ratio:16/9;border-radius:6px;background:#000;margin-bottom:16px"><source src="media/trailer.mp4" type="video/mp4"></video><h3>Announcement trailer</h3><div data-yt="trailer"></div></div>
+      <div><video controls preload="metadata" poster="media/poster_gameplay.jpg" playsinline style="width:100%;aspect-ratio:16/9;border-radius:6px;background:#000;margin-bottom:16px"><source src="media/gameplay.mp4" type="video/mp4"></video><h3>Gameplay overview</h3><div data-yt="gameplay"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band threat" id="platforms">
+  <div class="in split">
+    <img src="media/menu.jpg" alt="The Pocalipto main menu with the logo and the options New game, Play online, Vehicle yard, Options, Credits and Quit">
     <div>
       <h2>Coming soon to Steam</h2>
-      <p class="intro">Pocalipto is in active development. The Steam page is on its way; follow along and come back for the wishlist button.</p>
+      <p>Pocalipto is a prototype in active development. The Steam page is on its way.</p>
       <div class="plist">
-        <div><span>Store</span><span>Steam &middot; coming soon</span></div>
-        <div><span>Platforms</span><span>macOS &middot; Windows</span></div>
-        <div><span>Modes</span><span>Solo &middot; online with friends</span></div>
+        <div><span>Platforms</span><span>macOS, Windows</span></div>
+        <div><span>Modes</span><span>Solo, online with friends</span></div>
+        <div><span>View</span><span>From above or first person</span></div>
         <div><span>Language</span><span>English</span></div>
       </div>
     </div>
-    <img src="s_tormenta.jpg" alt="Guido on a street under a storm sky, tall grass blowing in the wind">
   </div>
 </section>
 
-<style>
-footer{padding:40px max(5vw,16px);border-top:1px solid #3a2c24;color:var(--dim);font-size:15px}
-footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
-footer .logo{font-size:22px}
-</style>
-<footer>
-  <div class="in">
-    <a class="logo" href="#top">POCALIPTO</a>
-    <span>Made with Godot Engine. Fonts: Bungee, Russo One and Chakra Petch (SIL Open Font License).</span>
-    <span>&copy; 2026 Pocalipto</span>
-  </div>
-</footer>
+<footer><div class="in">
+  <img src="media/logo.webp" alt="Pocalipto" width="1400" height="520">
+  <span>Made with Godot Engine. Fonts: Russo One and Chakra Petch (SIL Open Font License).</span>
+  <span>&copy; 2026 Pocalipto</span>
+</div></footer>
 
 <script>
 {
   // When the videos are on YouTube, paste their links here and a "Watch on YouTube" link appears under each player.
   const YOUTUBE = {trailer: '', gameplay: ''};
+  const $ = id => document.getElementById(id);
 
-  const feats = [
-    ['s_barrio.jpg', 'A whole neighborhood to scavenge', 'Brick houses, gardens, fields and woods, all left behind. Search drawers and cupboards, carry what fits in your bag and <b>craft</b> what you need to last another day.', 'An abandoned brick house by a road on a sunny day'],
-    ['s_horda.jpg', 'Nights belong to the infected', 'When the sun goes down a horde comes for your shelter. <b>Build barricades</b>, keep your health, hunger and thirst up, and count the days you survive.', 'Guido, seen from above at dusk, with infected walking towards him'],
-    ['s_linterna.jpg', 'Your phone is your only light', 'The flashlight drains its battery, the signal comes and goes, and a ringtone at the wrong moment can give you away. Use it to <b>send your map</b> and location to friends.', 'First person view at night, a phone in hand lighting the road'],
-    ['s_coche.jpg', 'Drive what still starts', 'Fix up abandoned cars, ride bikes and e-bikes, and tune the <b>car radio</b> while the headlights cut through the dark.', 'A car driving down a dark street with its headlights on'],
-    ['s_niebla.jpg', 'Weather that changes everything', 'Fog that swallows the street, drizzle, storms with real lightning and a full <b>day and night cycle</b>. Rain gets you wet and cold, and fog hides you as well as them.', 'A field covered in thick fog at dawn, a tree at the edge'],
-    ['s_radiactivo.jpg', 'Hide, or run', 'The infected notice you little by little. <b>Crouch, hide in bushes and stay in the dark</b> to slip past them. Some of them glow, and you do not want them close.', 'Infected crowding a doorway inside a house, one of them glowing green']
-  ];
-  document.getElementById('feats').innerHTML = feats.map(f =>
-    `<div class="feat"><img src="${f[0]}" alt="${f[3]}"><div><h3>${f[1]}</h3><p>${f[2]}</p></div></div>`).join('');
+  $('steps').innerHTML = [
+    ['stop', 'Wait for a bus that is not coming', 'You start at a mosaic bus stop in the middle of nowhere. The last bus left four years ago.', 'A Soviet-style bus stop with a mosaic, a banner reading Everything belongs to everyone, and signs to Plant, People and Bread'],
+    ['plant', 'Follow the smoke', 'Reach a town, eat something, find something to swing and survive a night shift. Then look for a gas mask, a suit or iodine.', 'The nuclear plant by the sea, with a cooling tower, a chimney and black smoke'],
+    ['reactor', 'Put the lid on the reactor', 'Three fuses, fuel, the director\'s key and a hand winch. Go early and you go unprepared. Go late and the Plant is full.', 'The open reactor at night, glowing under its hanging lid']
+  ].map(s => `<div><img src="media/${s[0]}.jpg" alt="${s[3]}"><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
 
-  const shots = [
-    ['s_guido.jpg', 'Guido at night, waiting under a streetlight'],
-    ['s_radiactivo.jpg', 'Infected inside a house'],
-    ['s_tormenta.jpg', 'A storm rolling in over the neighborhood'],
-    ['s_linterna.jpg', 'First person with the phone flashlight'],
-    ['s_bici.jpg', 'Riding a bike at dusk with the headlight on'],
-    ['s_horda.jpg', 'Spotted: the infected give chase'],
-    ['s_coche.jpg', 'Driving at night'],
-    ['s_niebla.jpg', 'Dawn fog over the fields'],
-    ['s_barrio.jpg', 'Daytime in the neighborhood']
+  // Numbers come from the game: datos/vehiculos.gd (velocidad x 3.6, energia, maletero).
+  // [file, name, group, km/h, energy, trunk slots, text]
+  const cars = [
+    ['lata', 'Auto Lata 1300', 'car', 45, 'Fuel', 18, 'The people\'s car, and the most common one on the road. It starts when it feels like it, but scrap and a few blows will fix it.'],
+    ['lata_familiar', 'Auto Lata Estate', 'car', 43, 'Fuel', 28, 'The same moody engine with room for the whole queue\'s shopping.'],
+    ['lata_cargada', 'Auto Lata, Moving Day', 'car', 41, 'Fuel', 34, 'Somebody packed their whole life on the roof and did not get far. Lots to search.'],
+    ['hatch', '\'86 Hatchback', 'car', 47, 'Fuel', 14, 'Small, light, turns on a coin and falls apart if you look at it.'],
+    ['sedan', '\'95 Family Saloon', 'car', 50, 'Fuel', 18, 'Does everything reasonably well. Suspicious.'],
+    ['rural', '2005 Estate', 'car', 50, 'Fuel', 28, 'Long, solid and full of other people\'s luggage. Slow to stop.'],
+    ['cupe', '\'71 V8 Coupé', 'car', 76, 'Fuel', 8, 'The fastest thing here. It drinks, it slides and everybody hears it coming.'],
+    ['suv', '2016 E-SUV', 'car', 58, 'Electric', 22, 'Quiet and good off the road. Hates water and can roll over.'],
+    ['electrico', '2025 Electric Saloon', 'car', 65, 'Electric', 20, 'Almost silent and very quick. Hit something hard and the battery may catch fire.'],
+    ['camioneta', 'Kolkhoz Pickup', 'work', 54, 'Fuel', 36, 'Farm truck with horns on the hood. Carries a lot and does not mind mud.'],
+    ['patrullero', 'Militsiya Lata', 'work', 59, 'Fuel', 18, 'A Lata that passed an inspection. Has a siren, in case you want company.'],
+    ['ambulancia', 'Skoraya Ambulance', 'work', 54, 'Fuel', 26, 'Tough windows, a siren and the best place to look for medicine.'],
+    ['reparto', 'People\'s Bread Van', 'work', 47, 'Electric', 48, 'The biggest trunk of all. The more you load, the faster the battery goes.'],
+    ['funebre', '\'88 Hearse', 'work', 47, 'Fuel', 24, 'You can open the coffin. Sometimes the passenger is not dead enough.'],
+    ['bus', 'Factory No. 4 Bus', 'work', 47, 'Fuel', 40, 'Eight and a half tonnes to work and back. Needs a wide road and flattens what is on it.'],
+    ['blindado', 'Druzhba Armoured Truck', 'work', 43, 'Fuel', 36, 'Windows that do not break and military loot inside. Rare, loud and very thirsty.'],
+    ['tractor', 'Trud-44 Tractor', 'work', 23, 'Fuel', 4, 'As happy in a field as on a road. Hitch the trailer behind it.'],
+    ['acoplado', 'Kolkhoz Trailer', 'work', 0, 'Towed', 40, 'Goes nowhere alone. Hook it to the tractor and take the farm with you.'],
+    ['cross', 'Pchela 125', 'small', 65, 'Fuel', 0, 'Dirt bike. Fast anywhere, with nothing between you and them.'],
+    ['sidecar', 'Tovarishch Sidecar', 'small', 50, 'Fuel', 6, 'Take a comrade along. You can also drop the sidecar on the move.'],
+    ['bici_carga', 'Cargo Bike', 'small', 25, 'Pedals', 10, 'Silent, free to run and still smells of fresh-ish bread.'],
+    ['monopatin', 'Electric Scooter', 'small', 29, 'Electric', 0, 'Fold it up and carry it with you. Terrible on grass.'],
+    ['segway', 'Two-Wheeled Hero', 'small', 23, 'Electric', 0, 'Mall patrol never surrendered. Turns on the spot.'],
+    ['silla', 'Power Wheelchair', 'small', 12, 'Electric', 4, 'Not fast, but one of the quietest rides in the country.'],
+    ['golf', 'Golf Cart', 'small', 29, 'Electric', 8, 'Good on grass, open on every side and easy to tip over.'],
+    ['buggy', 'Dune Buggy', 'small', 61, 'Fuel', 6, 'Made for leaving the road at full speed, without doors.'],
+    ['inodoro', 'The Throne', 'silly', 32, 'Fuel', 3, 'A motorised toilet that turns on the spot. Comes with paper.'],
+    ['supermercado', 'Turbo Trolley', 'silly', 40, 'Fuel', 16, 'Finally, a trolley with an engine. It still will not go straight.'],
+    ['cama', 'Bed on Wheels', 'silly', 36, 'Fuel', 8, 'For citizens who sleep on the job.'],
+    ['zapatilla', 'The Sneaker', 'silly', 50, 'Fuel', 14, 'Half price, left shoe only. Drives better than most cars here.'],
+    ['salchicha', 'The Wiener Wagon', 'silly', 47, 'Fuel', 14, 'Top heavy and cheerful. There is usually food inside.'],
+    ['chocador', 'Bumper Car', 'silly', 29, 'Electric', 0, 'Bounces off everything and hardly notices. Hits the infected very hard.'],
+    ['cortadora', 'Ride-On Mower', 'silly', 16, 'Fuel', 4, 'Slow, until you switch on the blades.'],
+    ['lancha', 'Speedboat', 'boat', 54, 'Fuel', 14, 'Down the river, out to sea, and back when the State\'s buoys tell you to.'],
+    ['bote', 'Rowing Boat', 'boat', 12, 'Oars', 8, 'No fuel, no noise, sore arms.'],
+    ['cisne', 'Swan Pedalo', 'boat', 9, 'Pedals', 4, 'The slowest escape in the game, and the most romantic.']
   ];
-  const gal = document.getElementById('gal');
-  gal.innerHTML = shots.map(s => `<figure><img src="${s[0]}" alt="${s[1]}"><figcaption>${s[1]}</figcaption></figure>`).join('');
-  const step = d => {
-    const w = gal.querySelector('figure').getBoundingClientRect().width + 16;
-    gal.scrollBy({left: d * w, behavior: 'smooth'});
-  };
-  document.getElementById('prev').addEventListener('click', () => step(-1));
-  document.getElementById('next').addEventListener('click', () => step(1));
-  gal.addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
-    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+  const groups = [['all', 'All'], ['car', 'Cars'], ['work', 'Work and service'], ['small', 'Two wheels and small'], ['silly', 'Ridiculous'], ['boat', 'Boats']];
+  $('cars').innerHTML = cars.map(c => `<article data-g="${c[2]}"><figure><img loading="lazy" src="media/veh/${c[0]}.webp" alt="${c[1]}"></figure><h3>${c[1]}</h3><p>${c[6]}</p><dl><div><dt>Top speed</dt><dd>${c[3] ? c[3] + ' km/h' : 'None'}</dd></div><div><dt>Runs on</dt><dd>${c[4]}</dd></div><div><dt>Trunk</dt><dd>${c[5] ? c[5] + ' slots' : 'None'}</dd></div></dl></article>`).join('');
+  $('tabs').innerHTML = groups.map(g => `<button data-g="${g[0]}" aria-pressed="${g[0] === 'all'}">${g[1]} (${g[0] === 'all' ? cars.length : cars.filter(c => c[2] === g[0]).length})</button>`).join('');
+  $('tabs').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    for (const x of $('tabs').children) x.setAttribute('aria-pressed', x === b);
+    for (const a of $('cars').children) a.hidden = b.dataset.g !== 'all' && a.dataset.g !== b.dataset.g;
   });
+
+  $('places').innerHTML = [
+    ['village', 'Villages you can walk into', 'Wooden dachas, apartment blocks, a school, a clinic. Doors open, stairs go up and the wardrobes still have things in them.', 'A village square with wooden houses, a fountain and a statue'],
+    ['queue', 'Abundance No. 4', 'The supermarket is empty, but the queue outside is still waiting. Show a ration coupon and the infected line up behind you.', 'Infected queueing outside a supermarket'],
+    ['port', 'The port', 'A crane that works, containers to search, a lighthouse and a stranded ship. Swim, fish, or take a boat out.', 'A harbour with a crane, containers and a stranded ship'],
+    ['farm', 'Kolkhoz Bright Udder', 'Cows to milk, eggs to collect and sheep that belong to all. Wolves come at night and bears are not collectivised.', 'Cows in a wooden pen on a collective farm'],
+    ['snow', 'Winter', 'Snow settles on roofs, roads and trees, and ice makes you slip. Find a coat, light a fire or trust the vodka.', 'The same village covered in snow']
+  ].map(p => `<figure><img loading="lazy" src="media/${p[0]}.jpg" alt="${p[3]}"><h3>${p[1]}</h3><p>${p[2]}</p></figure>`).join('');
+
+  $('decs').innerHTML = [
+    ['base', 'The Five-Year Plan', 'The world as it was approved.'],
+    ['igualdad', 'Decree of Equality', 'Everybody is fat: you, the living and the other ones.'],
+    ['estajanov', 'Stakhanovite Shift', 'Faster infected. You still outrun them. Barely.'],
+    ['invierno', 'Eternal Winter', 'Snow that never melts. Every degree must be earned.'],
+    ['raciones', 'Rationed Vodka', 'Half of what you would find. Almost no vodka.'],
+    ['bolsillo', 'One Pocket per Citizen', 'Your backpack has 4 slots.'],
+    ['todo', 'The Plan in Four Years', 'Everything above, at the same time.']
+  ].map(d => `<figure><img loading="lazy" src="media/d_${d[0]}.jpg" alt="Poster for ${d[1]}" width="440" height="660"><b>${d[1]}</b><span>${d[2]}</span></figure>`).join('');
+
+  $('posters').innerHTML = [['lata', 'Auto Lata, the people\'s car. Delivery in 11 years, bring a spoon'], ['queue', 'The queue is the destination'], ['plant', 'The plant is fine. The glow is enthusiasm'], ['money', 'Money belongs to everyone'], ['dead', 'The dead work double shifts. What is your excuse?'], ['tax', 'Do not run from the taxman'], ['tractor', 'Our tractor does not start, but it is ours'], ['fish', 'Eat the fish, read at night'], ['needle', '5.2: barely a tickle'], ['radio', 'Radio Unanimity. Everyone agrees, we checked'], ['everything', 'Everything belongs to everyone. That is why there is nothing left']]
+    .map(p => `<figure><img loading="lazy" src="media/p_${p[0]}.jpg" alt="Poster: ${p[1]}" width="440" height="622"></figure>`).join('');
+
+  const move = (rail, d) => rail.scrollBy({left: d * (rail.firstElementChild.getBoundingClientRect().width + 20) * 2, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+  document.querySelectorAll('[data-rail]').forEach(b => b.addEventListener('click', () => move($(b.dataset.rail), +b.dataset.d)));
+  document.querySelectorAll('.rail').forEach(r => r.addEventListener('keydown', e => {
+    const d = {ArrowLeft: -1, ArrowRight: 1}[e.key];
+    if (d) { e.preventDefault(); move(r, d); }
+  }));
 
   document.querySelectorAll('[data-yt]').forEach(el => {
     const url = YOUTUBE[el.dataset.yt];
-    if (url) {
-      const a = document.createElement('a');
-      a.href = url; a.textContent = 'Watch on YouTube';
-      el.appendChild(a);
-    }
+    if (!url) return;
+    const a = document.createElement('a');
+    a.href = url; a.textContent = 'Watch on YouTube'; a.style.color = 'var(--gold)';
+    el.appendChild(a);
   });
 }
 </script>
