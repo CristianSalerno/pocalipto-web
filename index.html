@@ -96,6 +96,10 @@ nav .btn{min-height:44px;padding:0 16px;font-size:15px;white-space:nowrap}
 .rail img{width:100%;height:auto;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .rail b{display:block;font:400 18px/1.2 Russo,Impact,sans-serif;margin:14px 0 4px}
 
+.get{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:32px}
+.get .btn{min-height:60px;padding:0 32px;font-size:20px}
+.get span{color:var(--gold);font-size:18px}
+.note{color:var(--dim)}
 .plist{margin-top:24px}
 .plist div{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid #4a3730;font-size:18px}
 .plist span:last-child{color:var(--gold);text-align:right}
@@ -116,7 +120,7 @@ footer img{height:56px;width:auto}
     <li><a href="#decrees">Decrees</a></li>
     <li><a href="#videos">Videos</a></li>
   </ul>
-  <a class="btn fill" href="#platforms">Coming to Steam</a>
+  <a class="btn fill" href="#download">Download</a>
 </div></nav>
 
 <header class="hero" id="top">
@@ -125,8 +129,8 @@ footer img{height:56px;width:auto}
     <h1><img src="media/logo.webp" alt="Pocalipto: El verdadero comunismo" width="1400" height="520"></h1>
     <p>Everything belongs to everyone. That is why there is nothing left. Scavenge a ruined workers' paradise, drive anything that still has wheels, and put the lid back on the reactor.</p>
     <div class="row">
-      <a class="btn fill" href="#vehicles">See the vehicles</a>
-      <a class="btn" href="#videos">Watch the videos</a>
+      <a class="btn fill" href="#download">Download for Windows</a>
+      <a class="btn" href="#vehicles">See the vehicles</a>
     </div>
   </div>
 </header>
@@ -237,6 +241,18 @@ footer img{height:56px;width:auto}
       <div><video controls preload="metadata" poster="media/poster_trailer.jpg" playsinline style="width:100%;aspect-ratio:16/9;border-radius:6px;background:#000;margin-bottom:16px"><source src="media/trailer.mp4" type="video/mp4"></video><h3>Announcement trailer</h3><div data-yt="trailer"></div></div>
       <div><video controls preload="metadata" poster="media/poster_gameplay.jpg" playsinline style="width:100%;aspect-ratio:16/9;border-radius:6px;background:#000;margin-bottom:16px"><source src="media/gameplay.mp4" type="video/mp4"></video><h3>Gameplay overview</h3><div data-yt="gameplay"></div></div>
     </div>
+  </div>
+</section>
+
+<section class="band" id="download">
+  <div class="in">
+    <h2>Download the prototype</h2>
+    <p class="lead">This is an early build. Expect bugs, and an occasional shortage of everything.</p>
+    <div class="get">
+      <a class="btn fill" href="@@URL@@">Download for Windows</a>
+      <span>Version @@VERSION@@, @@SIZE@@ installer</span>
+    </div>
+    <p class="lead note">Windows may show a blue "Windows protected your PC" screen, because the installer is not signed yet. To continue, choose More info, then Run anyway.</p>
   </div>
 </section>
 
